@@ -73,11 +73,13 @@ Ta version actuelle s'affiche à côté du titre (ex : v1.1.0).
 
 Le plugin regarde les Releases du dépôt **Texgur/YTSampler** (déjà configuré, rien à faire).
 
-**À chaque nouvelle version :**
-1. Monte le numéro dans `CMakeLists.txt` : `project(YTSampler VERSION 1.2.0)`.
-2. Recompile, puis compresse `YT Sampler.vst3` en .zip.
-3. Sur GitHub : *Releases > Draft a new release*, tag `v1.2.0`, joins le .zip, publie.
+**Publier une nouvelle version (GitHub compile tout seul) :**
+1. Sur https://github.com/Texgur/YTSampler, onglet **Actions** > **Compiler et publier** > **Run workflow**.
+2. Tape le numéro de version (plus grand que l'actuel, ex : `1.2.0`) et valide.
+3. Environ 10 minutes plus tard, la Release est publiée avec le plugin compilé en .zip (onglet **Releases**).
 4. Tous les YT Sampler plus anciens (le tien, ceux de tes potes) afficheront le bouton de mise à jour.
+
+Pas besoin de Visual Studio pour ça : tu peux juste télécharger le .zip de la Release et copier `YT Sampler.vst3` dans `C:\Program Files\Common Files\VST3\`.
 
 ## Si ça bloque
 

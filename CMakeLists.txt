@@ -1,5 +1,9 @@
 cmake_minimum_required(VERSION 3.22)
-project(YTSampler VERSION 1.1.0)
+# Version du plugin (GitHub la remplace automatiquement lors d'une Release)
+if(NOT DEFINED YTS_BUILD_VERSION OR YTS_BUILD_VERSION STREQUAL "")
+    set(YTS_BUILD_VERSION 1.1.0)
+endif()
+project(YTSampler VERSION ${YTS_BUILD_VERSION})
 
 # Dépôt GitHub où sont publiées les nouvelles versions (pseudo/nom-du-depot)
 set(YTS_UPDATE_REPO "Texgur/YTSampler" CACHE STRING "Depot GitHub pour les mises a jour")
