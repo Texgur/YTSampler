@@ -4,6 +4,7 @@ if(NOT DEFINED YTS_BUILD_VERSION OR YTS_BUILD_VERSION STREQUAL "")
     set(YTS_BUILD_VERSION 1.1.0)
 endif()
 project(YTSampler VERSION ${YTS_BUILD_VERSION})
+message(STATUS "YT Sampler version ${PROJECT_VERSION}")
 
 # Dépôt GitHub où sont publiées les nouvelles versions (pseudo/nom-du-depot)
 set(YTS_UPDATE_REPO "Texgur/YTSampler" CACHE STRING "Depot GitHub pour les mises a jour")

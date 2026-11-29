@@ -34,8 +34,13 @@ jobs:
           fi
           echo "version=$V" >> "$GITHUB_OUTPUT"
 
+      # bash et non PowerShell : PowerShell coupe "-DYTS_BUILD_VERSION=1.1.0" au premier point
       - name: Préparer (CMake + JUCE)
-        run: cmake -B build -DYTS_BUILD_VERSION=${{ steps.ver.outputs.version }}
+        shell: bash
+        run: |
+          cmake -B build "-DYTS_BUILD_VERSION=${{ steps.ver.outputs.version }}" | tee cmake.log
+          grep -Eq "YT Sampler version ${{ steps.ver.outputs.version }}[[:space:]]*$" cmake.log \
+            || { echo "::error::La version ${{ steps.ver.outputs.version }} n'a pas été transmise à la compilation"; exit 1; }
 
       - name: Compiler le VST3
         run: cmake --build build --config Release --target YTSampler_VST3 --parallel
